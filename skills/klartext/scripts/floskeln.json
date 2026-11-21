@@ -1,0 +1,696 @@
+{
+ "version": "0.1.0",
+ "stand": "2026-11",
+ "hinweis": "Floskelliste für pruefen.py. Erweiterbar: neue Einträge mit anzeige, muster (Python-Regex, Groß- und Kleinschreibung egal) und ersatz. 'woerter' zählen nach Dichte pro Absatz, 'sofort' zählen schon beim ersten Treffer, 'zaehlen' ab der angegebenen Anzahl im ganzen Text. Wörter, die in stimme.md unter 'Wörter, die wir wirklich benutzen' stehen, nimmt das Skript automatisch aus.",
+ "woerter": [
+  {
+   "anzeige": "nachhaltig",
+   "muster": "\\bnachhaltig\\w*",
+   "ersatz": "sagen, was bleibt und wie lange: „hält drei Jahre“"
+  },
+  {
+   "anzeige": "ganzheitlich",
+   "muster": "\\bganzheitlich\\w*",
+   "ersatz": "sagen, was alles dazugehört"
+  },
+  {
+   "anzeige": "auf Augenhöhe",
+   "muster": "\\bauf\\s+Augenhöhe\\b",
+   "ersatz": "beschreiben, wie das Gespräch abläuft"
+  },
+  {
+   "anzeige": "Mehrwert",
+   "muster": "\\bMehrwert\\w*",
+   "ersatz": "den Nutzen selbst nennen"
+  },
+  {
+   "anzeige": "Synergien",
+   "muster": "\\bSynergie\\w*",
+   "ersatz": "sagen, wer was beiträgt"
+  },
+  {
+   "anzeige": "Potenzial",
+   "muster": "\\bPoten[zt]ial\\w*",
+   "ersatz": "sagen, was konkret möglich wird"
+  },
+  {
+   "anzeige": "spannend",
+   "muster": "\\bspannend\\w*",
+   "ersatz": "sagen, was daran überrascht oder neu ist"
+  },
+  {
+   "anzeige": "eintauchen",
+   "muster": "\\b(?:eintauch\\w*|eingetaucht|tauch(?:e|en|t)?\\s+(?:\\w+\\s+){0,3}ein\\b)",
+   "ersatz": "„anschauen“, „durchgehen“ oder einfach anfangen"
+  },
+  {
+   "anzeige": "Mindset",
+   "muster": "\\bMindset\\w*",
+   "ersatz": "die Haltung oder den Gedanken ausschreiben"
+  },
+  {
+   "anzeige": "Transformation",
+   "muster": "\\bTransformation\\w*",
+   "ersatz": "sagen, was vorher und nachher ist"
+  },
+  {
+   "anzeige": "Gamechanger",
+   "muster": "\\bGame[\\s-]?Changer\\w*",
+   "ersatz": "sagen, was sich ändert"
+  },
+  {
+   "anzeige": "Win-win",
+   "muster": "\\bWin[\\s-]?win\\w*",
+   "ersatz": "sagen, was jede Seite davon hat"
+  },
+  {
+   "anzeige": "nächstes Level",
+   "muster": "\\b(?:Next\\s+Level|nächste[snm]?\\s+Level|aufs\\s+nächste\\s+Level)\\b",
+   "ersatz": "das konkrete Ergebnis nennen"
+  },
+  {
+   "anzeige": "maßgeschneidert",
+   "muster": "\\bmaßgeschneidert\\w*",
+   "ersatz": "sagen, woran es angepasst wird"
+  },
+  {
+   "anzeige": "innovativ",
+   "muster": "\\binnovativ\\w*",
+   "ersatz": "sagen, was neu ist"
+  },
+  {
+   "anzeige": "authentisch",
+   "muster": "\\bauthentisch\\w*",
+   "ersatz": "zeigen statt behaupten"
+  },
+  {
+   "anzeige": "Expertise",
+   "muster": "\\bExpertise\\b",
+   "ersatz": "Erfahrung mit Zahl oder Beispiel"
+  },
+  {
+   "anzeige": "essenziell",
+   "muster": "\\bessen[zt]iell\\w*",
+   "ersatz": "„wichtig“ oder ganz weg"
+  },
+  {
+   "anzeige": "entscheidend",
+   "muster": "\\bentscheidend\\w*",
+   "ersatz": "weglassen oder begründen"
+  },
+  {
+   "anzeige": "maßgeblich",
+   "muster": "\\bmaßgeblich\\w*",
+   "ersatz": "weglassen oder Zahl nennen"
+  },
+  {
+   "anzeige": "elementar",
+   "muster": "\\belementar\\w*",
+   "ersatz": "weglassen"
+  },
+  {
+   "anzeige": "vielfältig",
+   "muster": "\\bvielfältig\\w*",
+   "ersatz": "zwei Beispiele nennen"
+  },
+  {
+   "anzeige": "Facetten",
+   "muster": "\\b(?:facettenreich\\w*|Facette\\w*)",
+   "ersatz": "die Seiten einzeln nennen"
+  },
+  {
+   "anzeige": "wertvoll",
+   "muster": "\\bwertvoll\\w*",
+   "ersatz": "sagen, was es spart oder bringt"
+  },
+  {
+   "anzeige": "Impulse",
+   "muster": "\\bImpuls(?:e|en)?\\b",
+   "ersatz": "die Idee selbst nennen"
+  },
+  {
+   "anzeige": "optimal",
+   "muster": "\\boptimal\\w*",
+   "ersatz": "„gut“, „passend“ oder messbar"
+  },
+  {
+   "anzeige": "nahtlos",
+   "muster": "\\bnahtlos\\w*",
+   "ersatz": "„ohne Umweg“ oder weglassen"
+  },
+  {
+   "anzeige": "Herzstück",
+   "muster": "\\bHerzstück\\w*",
+   "ersatz": "„das Wichtigste daran ist …“"
+  },
+  {
+   "anzeige": "Schlüssel zu",
+   "muster": "\\bSchlüssel\\s+(?:zu[mr]?|für)\\b",
+   "ersatz": "die Ursache direkt nennen"
+  },
+  {
+   "anzeige": "Dreh- und Angelpunkt",
+   "muster": "\\bDreh-\\s*und\\s+Angelpunkt\\w*",
+   "ersatz": "„darum geht es“"
+  },
+  {
+   "anzeige": "digitale Landschaft",
+   "muster": "\\b(?:digitale\\w*|heutige\\w*|moderne\\w*)\\s+Landschaft\\b",
+   "ersatz": "den Markt oder die Branche nennen"
+  },
+  {
+   "anzeige": "in der Welt von",
+   "muster": "\\bin\\s+der\\s+(?:\\w+\\s+)?Welt\\s+(?:von|der|des)\\b",
+   "ersatz": "das Thema direkt nennen"
+  },
+  {
+   "anzeige": "Herausforderungen meistern",
+   "muster": "\\bHerausforderung\\w*\\s+(?:\\w+\\s+){0,2}(?:meistern|bewältigen|begegnen|angehen)\\b",
+   "ersatz": "das Problem beim Namen nennen"
+  },
+  {
+   "anzeige": "beleuchten",
+   "muster": "\\bbeleucht\\w*",
+   "ersatz": "„anschauen“, „erklären“"
+  },
+  {
+   "anzeige": "unterstreichen",
+   "muster": "\\bunterstreich\\w*|\\bunterstrichen\\b",
+   "ersatz": "„zeigt“"
+  },
+  {
+   "anzeige": "befähigen",
+   "muster": "\\bbefähig\\w*",
+   "ersatz": "„hilft dir, …“"
+  },
+  {
+   "anzeige": "revolutionieren",
+   "muster": "\\brevolution\\w*",
+   "ersatz": "sagen, was sich ändert"
+  },
+  {
+   "anzeige": "navigieren",
+   "muster": "\\bnavigier\\w*",
+   "ersatz": "„zurechtkommen“, „umgehen mit“"
+  },
+  {
+   "anzeige": "abholen",
+   "muster": "\\b(?:abholen|abgeholt|hol\\w*\\s+(?:dich|euch|Sie)\\s+(?:\\w+\\s+){0,3}ab)\\b",
+   "ersatz": "sagen, wo der Leser gerade steht"
+  },
+  {
+   "anzeige": "an die Hand geben",
+   "muster": "\\ban\\s+die\\s+Hand\\s+(?:geben|gebe|gibt|gegeben)\\b",
+   "ersatz": "„du bekommst …“"
+  },
+  {
+   "anzeige": "Reise",
+   "muster": "\\b(?:deine[rnm]?|eure[rnm]?|unsere[rnm]?|meine[rnm]?|Ihre[rnm]?)\\s+(?:\\w+\\s+)?Reise\\b",
+   "ersatz": "den Weg konkret beschreiben"
+  },
+  {
+   "anzeige": "gemeinsam wachsen",
+   "muster": "\\bgemeinsam\\s+(?:\\w+\\s+)?wachsen\\b",
+   "ersatz": "sagen, was zusammen entsteht"
+  },
+  {
+   "anzeige": "mit Leidenschaft",
+   "muster": "\\b(?:mit\\s+(?:viel\\s+)?Leidenschaft|leidenschaftlich\\w*)\\b",
+   "ersatz": "zeigen, woran man es merkt"
+  },
+  {
+   "anzeige": "Wertschätzung",
+   "muster": "\\bWertschätzung\\w*|\\bwertschätzend\\w*",
+   "ersatz": "beschreiben, was du konkret tust"
+  },
+  {
+   "anzeige": "kraftvoll",
+   "muster": "\\bkraftvoll\\w*",
+   "ersatz": "weglassen"
+  },
+  {
+   "anzeige": "bahnbrechend",
+   "muster": "\\bbahnbrechend\\w*",
+   "ersatz": "weglassen oder belegen"
+  },
+  {
+   "anzeige": "individuell",
+   "muster": "\\bindividuell\\w*",
+   "ersatz": "sagen, woran angepasst wird"
+  },
+  {
+   "anzeige": "Füllwort letztendlich",
+   "muster": "\\bletzt(?:endlich|lich)\\b",
+   "ersatz": "weglassen"
+  },
+  {
+   "anzeige": "Füllwort grundsätzlich",
+   "muster": "\\bgrundsätzlich\\b|\\bim\\s+Grunde\\s+genommen\\b",
+   "ersatz": "weglassen"
+  },
+  {
+   "anzeige": "Füllwort definitiv",
+   "muster": "\\bdefinitiv\\b|\\bzweifel(?:los|sohne)\\b|\\bunbestreitbar\\w*",
+   "ersatz": "weglassen"
+  },
+  {
+   "anzeige": "Überleitung darüber hinaus",
+   "muster": "\\b(?:darüber\\s+hinaus|des\\s+Weiteren|nicht\\s+zuletzt|zudem)\\b",
+   "ersatz": "neuer Satz ohne Überleitung"
+  },
+  {
+   "anzeige": "es ist wichtig, zu",
+   "muster": "\\bes\\s+ist\\s+(?:wichtig|entscheidend|essen[zt]iell)\\s*,?\\s+(?:zu|dass)\\b",
+   "ersatz": "direkt sagen, was zu tun ist"
+  },
+  {
+   "anzeige": "Heutzutage",
+   "muster": "\\bheutzutage\\b",
+   "ersatz": "weglassen"
+  }
+ ],
+ "sofort": [
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "In der heutigen (schnelllebigen) Welt",
+   "muster": "\\bin\\s+der\\s+heutigen\\s+(?:\\w+\\s+){0,2}(?:Welt|Zeit|Gesellschaft)\\b",
+   "ersatz": "streichen und mit dem eigentlichen Punkt anfangen"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "In Zeiten von / wie diesen",
+   "muster": "\\b(?:gerade\\s+)?in\\s+Zeiten\\s+(?:von|wie\\s+diesen|des|der)\\b",
+   "ersatz": "streichen oder den Anlass konkret nennen"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "Es ist kein Geheimnis, dass",
+   "muster": "\\bes\\s+ist\\s+kein\\s+Geheimnis\\s*,?\\s+dass\\b",
+   "ersatz": "streichen, die Aussage bleibt"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "Wir alle kennen das",
+   "muster": "\\bwir\\s+(?:alle\\s+)?kennen\\s+(?:das|es)\\s+(?:doch\\s+)?(?:alle)?\\b",
+   "ersatz": "streichen und die Situation konkret beschreiben"
+  },
+  {
+   "art": "Opener",
+   "stufe": "hinweis",
+   "anzeige": "Kennst du das?",
+   "muster": "\\bKennst\\s+du\\s+(?:das|es)(?:\\s+auch)?\\s*\\?",
+   "ersatz": "die Situation selbst als ersten Satz, ohne Frage davor"
+  },
+  {
+   "art": "Opener",
+   "stufe": "hinweis",
+   "anzeige": "Stell dir vor",
+   "muster": "\\bStell\\s+(?:dir|euch)\\s+(?:mal\\s+)?vor\\b",
+   "ersatz": "das Bild direkt beschreiben"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "Lass uns gemeinsam",
+   "muster": "\\bLass(?:t)?\\s+uns\\s+(?:\\w+\\s+)?gemeinsam\\b",
+   "ersatz": "sagen, was der Leser jetzt tun oder wissen soll"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "Lass uns über X sprechen",
+   "muster": "\\bLass(?:t)?\\s+uns\\s+(?:(?:mal|kurz|heute)\\s+)?(?:über\\s+[^.!?\\n]{1,40}\\s+)?(?:sprechen|reden)\\b",
+   "ersatz": "mit dem Thema selbst anfangen"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "In diesem Beitrag zeige ich dir",
+   "muster": "\\bIn\\s+diesem\\s+(?:Beitrag|Post|Video|Reel|Karussell)\\s+(?:\\w+\\s+){0,2}(?:zeige|erkläre|verrate|erfährst|zeigen|erklären|lernst)\\b",
+   "ersatz": "streichen und direkt mit dem ersten Punkt anfangen"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "Bleib bis zum Ende dran",
+   "muster": "\\b(?:bleib|bleibt)\\s+(?:\\w+\\s+){0,2}bis\\s+zum\\s+(?:Ende|Schluss)\\b",
+   "ersatz": "streichen, der Inhalt muss halten"
+  },
+  {
+   "art": "Opener",
+   "stufe": "überarbeiten",
+   "anzeige": "Hör auf zu scrollen",
+   "muster": "\\b(?:hör\\s+auf\\s+zu\\s+scrollen|nicht\\s+weiter\\s*scrollen|scroll\\s+nicht\\s+weiter|stopp\\s+(?:mal\\s+)?kurz)\\b",
+   "ersatz": "die Aussage selbst muss stoppen, nicht die Bitte"
+  },
+  {
+   "art": "Opener",
+   "stufe": "hinweis",
+   "anzeige": "Dann ist dieser Beitrag für dich",
+   "muster": "\\bdann\\s+(?:ist\\s+dieser\\s+(?:Beitrag|Post|Reel)\\s+(?:genau\\s+)?für\\s+dich|bist\\s+du\\s+hier\\s+(?:genau\\s+)?richtig)\\b",
+   "ersatz": "streichen, der nächste Satz liefert den Grund"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Das Ergebnis? (Enthüllungsfrage)",
+   "muster": "(?:^|(?<=[.!:]\\s)|(?<=[.!:]))[ \\t]*(?:Und\\s+)?(?:Das|Der|Die|Mein|Unser)\\s+(?:\\w+\\s+)?(?:Ergebnis|Resultat|Problem|Geheimnis|Haken|Grund|Lösung|Folge|Fazit|Trick|Clou|Beste|Wichtigste|Ende|Wahrheit|Ursache)\\s*\\?",
+   "ersatz": "die Antwort direkt in den Satz: „Am Ende hatte sie …“"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Warum? Weil …",
+   "muster": "\\b(?:Warum|Wieso|Weshalb)\\s*\\?\\s*(?:Ganz\\s+einfach\\s*[:.]?\\s*)?Weil\\b",
+   "ersatz": "als ein Satz: „…, weil …“"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Und genau das ist der Punkt",
+   "muster": "\\b(?:Und\\s+)?genau\\s+(?:das|hier|da)\\s+(?:ist|liegt)\\s+(?:der\\s+(?:springende\\s+)?Punkt|das\\s+Problem|der\\s+Haken|die\\s+Lösung)\\b",
+   "ersatz": "streichen, der Punkt steht schon im Satz davor"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Und das Beste?",
+   "muster": "\\b(?:Und\\s+)?das\\s+Beste\\s+(?:daran|kommt\\s+noch)?\\s*[?:]",
+   "ersatz": "den Vorteil einfach nennen"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Spoiler: / Plot Twist:",
+   "muster": "\\b(?:Spoiler(?:\\s+Alert)?|Plot[\\s-]?Twist)\\s*[:!]",
+   "ersatz": "streichen, die Aussage bleibt"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Die Wahrheit ist: / Fakt ist:",
+   "muster": "\\b(?:die\\s+(?:unbequeme\\s+|bittere\\s+|traurige\\s+)?Wahrheit\\s+ist|Fakt\\s+ist|Tatsache\\s+ist)\\s*[:,]",
+   "ersatz": "streichen und die Aussage stehen lassen"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Hier ist der Grund / Hier kommt der Clou",
+   "muster": "\\bHier\\s+(?:ist|kommt|sind)\\s+(?:der\\s+(?:Grund|Clou|Haken|Trick)|die\\s+(?:Sache|Antwort|Lösung)|das\\s+(?:Ding|Geheimnis))\\b",
+   "ersatz": "den Grund direkt nennen"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Lies das nochmal / Lass das sacken",
+   "muster": "\\b(?:lies\\s+(?:das|den\\s+Satz)\\s+(?:ruhig\\s+)?(?:noch\\s*mal|nochmal)|lass\\s+(?:das|es)\\s+(?:mal\\s+)?sacken)\\b",
+   "ersatz": "streichen, ein guter Satz braucht keine Ansage"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "überarbeiten",
+   "anzeige": "Klingt verrückt? Ist es aber nicht.",
+   "muster": "\\bKlingt\\s+(?:\\w+\\s+)?(?:verrückt|zu\\s+einfach|banal|komisch|seltsam|unmöglich)\\s*\\?",
+   "ersatz": "die überraschende Aussage ohne Vorrede"
+  },
+  {
+   "art": "Enthüllung",
+   "stufe": "hinweis",
+   "anzeige": "Das ist kein Zufall / kein Hexenwerk",
+   "muster": "\\b(?:das|es)\\s+ist\\s+kein\\s+(?:Zufall|Hexenwerk|Hexerei|Hokuspokus|Raketenwissenschaft)\\b",
+   "ersatz": "sagen, woran es liegt"
+  },
+  {
+   "art": "Ehrlichkeit",
+   "stufe": "überarbeiten",
+   "anzeige": "Ganz ehrlich:",
+   "muster": "\\b(?:Ganz|Mal|Jetzt\\s+mal)\\s+ehrlich\\b\\s*[:,.!?]?",
+   "ersatz": "streichen, die Aussage danach trägt allein"
+  },
+  {
+   "art": "Ehrlichkeit",
+   "stufe": "überarbeiten",
+   "anzeige": "Seien wir ehrlich / Hand aufs Herz",
+   "muster": "\\b(?:Seien\\s+wir\\s+(?:mal\\s+)?ehrlich|Hand\\s+aufs\\s+Herz|Ich\\s+(?:will|muss|möchte)\\s+ehrlich\\s+(?:zu\\s+(?:dir|euch)\\s+)?sein)\\b",
+   "ersatz": "streichen"
+  },
+  {
+   "art": "Ehrlichkeit",
+   "stufe": "überarbeiten",
+   "anzeige": "Ich sag es, wie es ist",
+   "muster": "\\bIch\\s+sag(?:e)?(?:'|’)?s?\\s+(?:es\\s+)?(?:dir\\s+|euch\\s+)?(?:wie\\s+es\\s+ist|ehrlich|ganz\\s+offen|direkt)\\b",
+   "ersatz": "streichen"
+  },
+  {
+   "art": "Ehrlichkeit",
+   "stufe": "überarbeiten",
+   "anzeige": "Unpopuläre Meinung:",
+   "muster": "\\b(?:Unpopuläre|Unbeliebte)\\s+Meinung\\b|\\bReal\\s+Talk\\b|\\bIch\\s+muss\\s+(?:dir\\s+|euch\\s+)?(?:was|etwas)\\s+gestehen\\b",
+   "ersatz": "nur, wenn die Meinung wirklich umstritten ist. Sonst streichen"
+  },
+  {
+   "art": "CTA",
+   "stufe": "überarbeiten",
+   "anzeige": "Was denkst du? Schreib es in die Kommentare",
+   "muster": "\\bWas\\s+(?:denkst|meinst|sagst)\\s+du(?:\\s+\\w+){0,2}\\s*\\?",
+   "ersatz": "eine Frage, die nur zu diesem Beitrag passt"
+  },
+  {
+   "art": "CTA",
+   "stufe": "überarbeiten",
+   "anzeige": "Schreib es in die Kommentare",
+   "muster": "\\b(?:Schreib|Schreibt)\\s+(?:\\w+\\s+){0,3}in\\s+die\\s+Kommentare\\b|\\bLass(?:t)?\\s+(?:es\\s+)?(?:mich|uns)\\s+(?:\\w+\\s+){0,2}in\\s+den\\s+Kommentaren\\s+wissen\\b",
+   "ersatz": "konkret fragen, mit Stichwort oder Auswahl: „Schreib A oder B“"
+  },
+  {
+   "art": "CTA",
+   "stufe": "überarbeiten",
+   "anzeige": "Teile deine Gedanken in den Kommentaren",
+   "muster": "\\bTeil(?:e|t)?\\s+(?:deine|eure|Ihre)\\s+(?:Gedanken|Meinung|Erfahrung\\w*)\\b",
+   "ersatz": "konkrete Frage zum Inhalt"
+  },
+  {
+   "art": "CTA",
+   "stufe": "überarbeiten",
+   "anzeige": "Folge mir für mehr",
+   "muster": "\\bFolg(?:e|t)?\\s+(?:mir|uns)\\s+(?:\\w+\\s+)?für\\s+mehr\\b",
+   "ersatz": "sagen, was als Nächstes kommt und für wen"
+  },
+  {
+   "art": "CTA",
+   "stufe": "überarbeiten",
+   "anzeige": "Markiere jemanden",
+   "muster": "\\bMarkier(?:e|t)?\\s+(?:\\w+\\s+){0,2}(?:jemanden|eine\\s+Person|Freund\\w*|Freundin\\w*)\\b",
+   "ersatz": "„Schick das an …, der gerade …“"
+  },
+  {
+   "art": "CTA",
+   "stufe": "überarbeiten",
+   "anzeige": "Doppeltipp / Like, wenn",
+   "muster": "\\bDoppel[\\s-]?(?:tipp|tap|klick)\\w*|\\bLike\\s*,?\\s+wenn\\b|\\bDaumen\\s+hoch\\s*,?\\s+wenn\\b",
+   "ersatz": "streichen oder einen echten nächsten Schritt nennen"
+  },
+  {
+   "art": "CTA",
+   "stufe": "hinweis",
+   "anzeige": "Speichern nicht vergessen",
+   "muster": "\\bSpeicher(?:e|n|t)?\\s+(?:dir\\s+)?(?:diesen|den|das)\\s+(?:Beitrag|Post|Reel|Karussell)(?:\\s+(?:für\\s+später|unbedingt|ab))?\\b(?!\\s*,?\\s*(?:für|bevor|wenn|damit))|\\bSpeichern\\s+nicht\\s+vergessen\\b",
+   "ersatz": "Grund dazu: „Speicher das für dein nächstes Erstgespräch“"
+  },
+  {
+   "art": "CTA",
+   "stufe": "hinweis",
+   "anzeige": "Teile diesen Beitrag",
+   "muster": "\\bTeil(?:e|t)?\\s+(?:diesen|den)\\s+(?:Beitrag|Post|Reel)\\b",
+   "ersatz": "„Schick das an …, der …“, mit Person und Grund"
+  },
+  {
+   "art": "CTA",
+   "stufe": "hinweis",
+   "anzeige": "Link in Bio",
+   "muster": "\\bLink\\s+in\\s+(?:der\\s+)?Bio\\b",
+   "ersatz": "nur mit Grund: was findet man dort?"
+  },
+  {
+   "art": "Hook",
+   "stufe": "hinweis",
+   "anzeige": "Bist du bereit?",
+   "muster": "\\b(?:Bist\\s+du|Seid\\s+ihr|Sind\\s+Sie)\\s+bereit\\b",
+   "ersatz": "sagen, was passiert"
+  },
+  {
+   "art": "Hook",
+   "stufe": "hinweis",
+   "anzeige": "Du bist nicht allein",
+   "muster": "\\bDu\\s+bist\\s+(?:damit\\s+)?nicht\\s+allein\\b",
+   "ersatz": "zeigen, wem es noch so geht, mit Beispiel"
+  },
+  {
+   "art": "Bio",
+   "stufe": "hinweis",
+   "anzeige": "Ich helfe dir, X zu erreichen",
+   "muster": "\\bIch\\s+helfe\\s+(?:dir|euch|Ihnen|\\w+)\\s+(?:\\w+\\s+){0,6}zu\\s+\\w+",
+   "ersatz": "nur, wenn danach Konkretes kommt: für wen, was sich ändert"
+  },
+  {
+   "art": "Abschluss",
+   "stufe": "überarbeiten",
+   "anzeige": "Am Ende des Tages",
+   "muster": "\\bam\\s+Ende\\s+des\\s+Tages\\b",
+   "ersatz": "„letztlich“ ist auch Floskel: einfach streichen"
+  },
+  {
+   "art": "Abschluss",
+   "stufe": "überarbeiten",
+   "anzeige": "Zusammenfassend lässt sich sagen",
+   "muster": "\\bzusammenfassend\\s+(?:lässt\\s+sich\\s+sagen|kann\\s+man\\s+sagen|gilt)\\b|\\babschließend\\s+lässt\\s+sich\\s+sagen\\b",
+   "ersatz": "streichen, ein Beitrag braucht kein Fazit"
+  },
+  {
+   "art": "Kontrast",
+   "stufe": "überarbeiten",
+   "anzeige": "Es geht nicht um X. Es geht um Y.",
+   "muster": "\\bEs\\s+geht\\s+nicht\\s+(?:nur\\s+|mehr\\s+)?(?:um|darum)\\b[^.!?\\n]{1,60}[.,;]\\s*(?:Es|es)\\s+geht\\s+(?:um|darum)\\b",
+   "ersatz": "mit Y anfangen. Die Umkehr ist das Muster"
+  },
+  {
+   "art": "Stakkato",
+   "stufe": "überarbeiten",
+   "anzeige": "Kein X. Kein Y. Nur Z.",
+   "muster": "\\b(?:Kein|Keine|Ohne)\\s+\\w+[.,]\\s+(?:Kein|Keine|Ohne)\\s+\\w+[.,]\\s+(?:Nur|Einfach|Sondern|Dafür)\\s+\\w+",
+   "ersatz": "ein ganzer Satz: „ohne X und Y, nur mit Z“"
+  },
+  {
+   "art": "KI-Rest",
+   "stufe": "überarbeiten",
+   "anzeige": "Als KI / Als Sprachmodell",
+   "muster": "\\bAls\\s+(?:KI|künstliche\\s+Intelligenz|Sprachmodell|KI-Modell|KI-Assistent\\w*)\\b",
+   "ersatz": "Satz streichen"
+  },
+  {
+   "art": "KI-Rest",
+   "stufe": "überarbeiten",
+   "anzeige": "Hier ist dein Entwurf / Ich hoffe, das hilft",
+   "muster": "\\b(?:Hier\\s+(?:ist|kommt)\\s+(?:dein|ein|eine|deine)\\s+(?:\\w+\\s+)?(?:Entwurf|Caption|Text|Vorschlag|Version|Beitrag)|Ich\\s+hoffe\\s*,?\\s+(?:das|dies)\\s+hilft|Gerne\\s+helfe\\s+ich)\\b",
+   "ersatz": "Begleitsatz der KI, gehört nicht in den Beitrag"
+  },
+  {
+   "art": "KI-Rest",
+   "stufe": "überarbeiten",
+   "anzeige": "Platzhalter in eckigen Klammern",
+   "muster": "\\[(?:Dein|Deine|Ihr|Ihre|Name|Firmenname|Firma|Ort|Stadt|Link|Datum|Preis|Zahl|Produkt|Einfügen|Hier)[^\\]\\n]{0,40}\\]",
+   "ersatz": "füllen oder als {{…}} markieren"
+  },
+  {
+   "art": "KI-Rest",
+   "stufe": "überarbeiten",
+   "anzeige": "Quellmarker eines KI-Werkzeugs",
+   "muster": "oaicite|contentReference|turn\\d+search\\d+|【\\d+",
+   "ersatz": "löschen"
+  }
+ ],
+ "zaehlen": [
+  {
+   "id": "nicht-sondern",
+   "anzeige": "Nicht X, sondern Y",
+   "muster": "\\bnicht\\b(?!\\s+nur\\b)[^.!?\\n]{1,60}?\\bsondern\\b",
+   "hinweis_ab": 1,
+   "ueberarbeiten_ab": 2,
+   "ersatz": "einmal ist erlaubt, wenn es eine echte Unterscheidung ist. Sonst nur Y sagen"
+  },
+  {
+   "id": "nicht-nur",
+   "anzeige": "Nicht nur X, sondern auch Y",
+   "muster": "\\bnicht\\s+nur\\b[^.!?\\n]{1,80}?\\bsondern\\s+auch\\b",
+   "hinweis_ab": 1,
+   "ueberarbeiten_ab": 2,
+   "ersatz": "zwei Sätze, oder den schwächeren Teil streichen"
+  }
+ ],
+ "abstrakt": [
+  "authentisch",
+  "balance",
+  "besser",
+  "effektiv",
+  "effizient",
+  "effizienz",
+  "einfach",
+  "einfacher",
+  "energie",
+  "entwicklung",
+  "erfolg",
+  "erfüllung",
+  "flexibel",
+  "fokus",
+  "freiheit",
+  "ganzheitlich",
+  "gelassenheit",
+  "günstig",
+  "individuell",
+  "innovation",
+  "klar",
+  "klarheit",
+  "kompetent",
+  "kraft",
+  "leicht",
+  "leichtigkeit",
+  "mehr",
+  "mindset",
+  "modern",
+  "motivation",
+  "mut",
+  "nachhaltig",
+  "nähe",
+  "orientierung",
+  "persönlich",
+  "potenzial",
+  "professionell",
+  "qualität",
+  "raum",
+  "ruhe",
+  "schnell",
+  "schneller",
+  "selbstvertrauen",
+  "sicher",
+  "sicherheit",
+  "sinn",
+  "stabilität",
+  "strategie",
+  "struktur",
+  "stärker",
+  "tempo",
+  "tiefe",
+  "transparent",
+  "transparenz",
+  "verbindung",
+  "vertrauen",
+  "veränderung",
+  "vision",
+  "wachstum",
+  "weniger",
+  "wirksam",
+  "wirkung",
+  "zeit",
+  "zufriedenheit",
+  "zukunft",
+  "zuverlässig"
+ ],
+ "ki_emojis": [
+  "🚀",
+  "✨",
+  "🔥",
+  "💡",
+  "🎯",
+  "🙌",
+  "💯",
+  "👇",
+  "💪",
+  "📈",
+  "✅",
+  "👉"
+ ]
+}

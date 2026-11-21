@@ -1,0 +1,10 @@
+{
+  "name": "instagram",
+  "description": "Deutscher Instagram-Skill für Selbstständige und kleine Firmen ohne Vorwissen: Einrichtung über den Kernkunden, Strategie, Redaktionsplan, Hooks, Reels, Karussells, Stories, Captions, Bilder, Beobachten und Auswerten. Liefert Entwürfe, postet nie selbst.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Sven Haferkamp"
+  },
+  "license": "MIT",
+  "keywords": ["instagram", "deutsch", "content", "redaktionsplan", "reels", "karussell", "kmu"]
+}
