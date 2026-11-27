@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "instagram-skill",
-  "description": "Deutscher Instagram-Skill für Claude Code",
+  "name": "instagram-cockpit",
+  "description": "Deutscher Instagram-Skill und Instagram-Cockpit für Claude",
   "owner": {
     "name": "Sven Haferkamp"
   },
@@ -9,7 +9,7 @@
     {
       "name": "instagram",
       "description": "Instagram selbst bespielen, auch ohne Vorwissen. Entwürfe statt Autopilot: gepostet wird von dir.",
-      "source": "./",
+      "source": "./plugins/instagram",
       "category": "productivity"
     }
   ]

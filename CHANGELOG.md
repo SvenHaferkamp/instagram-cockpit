@@ -15,3 +15,11 @@
 - `klartext`: deutscher Humanizer mit `pruefen.py` und erweiterbarer Floskelliste
 - Gemeinsames Wissen ergänzt: Story-Sticker, Antworten auf Stories, sicherer Bereich fürs
   Reel-Cover, Links in der Caption, Beobachtung in der Ablage, Aufruf der Skripte
+
+## Umzug (2026-11-27)
+
+- Repo umgezogen von `SvenHaferkamp/instagram-skill` nach `SvenHaferkamp/instagram-cockpit`, mit Historie.
+- Aufbau als Marketplace mit Plugin-Ordnern: der Skill liegt jetzt unter `plugins/instagram/`.
+  Installation: `/plugin marketplace add SvenHaferkamp/instagram-cockpit`, dann
+  `/plugin install instagram@instagram-cockpit`.
+- Platz für das zweite Plugin `cockpit` (Oberfläche als Claude Artifact), in Arbeit auf dem Branch `cockpit-muster`.

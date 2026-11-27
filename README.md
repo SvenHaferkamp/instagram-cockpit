@@ -47,18 +47,18 @@ Danach reicht meist: **„Was ist als Nächstes dran?“**
 In Claude Code:
 
 ```
-/plugin marketplace add SvenHaferkamp/instagram-skill
-/plugin install instagram@instagram-skill
+/plugin marketplace add SvenHaferkamp/instagram-cockpit
+/plugin install instagram@instagram-cockpit
 ```
 
-Updates: `/plugin marketplace update instagram-skill`, danach Claude Code neu starten.
+Updates: `/plugin marketplace update instagram-cockpit`, danach Claude Code neu starten.
 
 ### Ohne GitHub-Konto
 
 1. Auf der GitHub-Seite des Repos oben rechts auf **Code**, dann **Download ZIP**. Dafür brauchst
    du kein Konto.
 2. ZIP entpacken.
-3. Alle Ordner aus `skills/` nach `~/.claude/skills/` kopieren (auf Windows:
+3. Alle Ordner aus `plugins/instagram/skills/` nach `~/.claude/skills/` kopieren (auf Windows:
    `C:\Users\DEINNAME\.claude\skills\`). Fehlt der Ordner, leg ihn an.
 4. Claude Code neu starten.
 
