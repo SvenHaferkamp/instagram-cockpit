@@ -1,0 +1,10 @@
+{
+  "name": "cockpit",
+  "description": "Instagram-Cockpit: eine klickbare Oberfläche als Claude Artifact, die den Instagram-Skill als geführten Kreislauf zeigt, von der Marke über den Wochenplan bis zum Einplanen in Metricool und zum Monatsrückblick.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Sven Haferkamp"
+  },
+  "license": "MIT",
+  "keywords": ["instagram", "deutsch", "cockpit", "artifact", "metricool", "redaktionsplan"]
+}

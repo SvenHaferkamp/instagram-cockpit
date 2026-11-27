@@ -11,6 +11,12 @@
       "description": "Instagram selbst bespielen, auch ohne Vorwissen. Entwürfe statt Autopilot: gepostet wird von dir.",
       "source": "./plugins/instagram",
       "category": "productivity"
+    },
+    {
+      "name": "cockpit",
+      "description": "Instagram-Cockpit als Claude Artifact: geführter Kreislauf von der Marke bis zum Einplanen und Rückblick.",
+      "source": "./plugins/cockpit",
+      "category": "productivity"
     }
   ]
 }
