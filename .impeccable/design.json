@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T10:36:32+00:00",
+  "title": "Design System: Instagram-Cockpit",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Mandanten-Akzent (Beispiel Beere-Violett)",
+        "canonical": "oklch(47.2% 0.117 355)",
+        "tonalRamp": [
+          "#21000c",
+          "#4d0029",
+          "#722348",
+          "#984669",
+          "#c0698c",
+          "#e88eb1",
+          "#fabdd3",
+          "#ffe7ef"
+        ],
+        "note": "Platzhalter: wird beim Einrichten durch die Markenfarbe des Mandanten ersetzt, samt accent-hover, accent-soft, on-accent und Dunkelvarianten."
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Papier",
+        "canonical": "oklch(98.3% 0.002 326)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#272627",
+          "#454545",
+          "#666666",
+          "#8a898a",
+          "#aeadae",
+          "#d1d0d1",
+          "#efeeef"
+        ]
+      },
+      "side": {
+        "role": "neutral",
+        "displayName": "Seitenleiste",
+        "canonical": "oklch(96.0% 0.007 340)",
+        "tonalRamp": [
+          "#0d0a0c",
+          "#292527",
+          "#484446",
+          "#696567",
+          "#8c888a",
+          "#b1acaf",
+          "#d4cfd2",
+          "#f2edf0"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Tinte",
+        "canonical": "oklch(22.2% 0.006 338)",
+        "tonalRamp": [
+          "#0d0a0c",
+          "#282527",
+          "#474446",
+          "#686567",
+          "#8c888a",
+          "#b1acaf",
+          "#d4cfd2",
+          "#f1edf0"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Bleistift",
+        "canonical": "oklch(50.6% 0.014 334)",
+        "tonalRamp": [
+          "#0f090e",
+          "#2b2429",
+          "#4a4248",
+          "#6b6369",
+          "#8f868c",
+          "#b4abb1",
+          "#d7ced5",
+          "#f5ebf2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Haarlinie",
+        "canonical": "oklch(91.3% 0.009 342)",
+        "tonalRamp": [
+          "#0e0a0c",
+          "#2a2528",
+          "#494346",
+          "#6a6467",
+          "#8d878b",
+          "#b2acaf",
+          "#d6cfd3",
+          "#f3ecf0"
+        ]
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "Erledigt",
+        "canonical": "oklch(51.5% 0.110 157)",
+        "tonalRamp": [
+          "#001301",
+          "#00340c",
+          "#00552b",
+          "#1d784b",
+          "#489d6e",
+          "#6ec392",
+          "#abe0be",
+          "#e0f5e7"
+        ]
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Achtung",
+        "canonical": "oklch(50.5% 0.107 75)",
+        "tonalRamp": [
+          "#1c0400",
+          "#431900",
+          "#653a00",
+          "#895b03",
+          "#af7f36",
+          "#d6a45d",
+          "#eccb9f",
+          "#faecdb"
+        ]
+      },
+      "bad": {
+        "role": "status",
+        "displayName": "Gesperrt",
+        "canonical": "oklch(50.1% 0.178 29)",
+        "tonalRamp": [
+          "#2e0000",
+          "#630000",
+          "#8c0000",
+          "#b62921",
+          "#e05446",
+          "#ff7b6a",
+          "#ffb4a6",
+          "#ffe4dd"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Blatt"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Kante"
+      },
+      "idle-bg": {
+        "role": "neutral",
+        "displayName": "Ruhefläche"
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Akzent gedrückt"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Akzent-Hauch"
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Auf Akzent"
+      },
+      "ok-bg": {
+        "role": "status",
+        "displayName": "Erledigt-Fläche"
+      },
+      "warn-bg": {
+        "role": "status",
+        "displayName": "Achtung-Fläche"
+      },
+      "bad-bg": {
+        "role": "status",
+        "displayName": "Gesperrt-Fläche"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nur die Überschrift der Karte Nächster Schritt; Telefon 1.4rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Begrüßung oben auf der Arbeitsfläche."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Abschnittsköpfe Kreislauf und Dein Team."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Grundtext, Einleitungssatz der Hauptkarte in muted, max. 60ch."
+      },
+      "body-sm": {
+        "displayName": "Body-sm",
+        "purpose": "Navigation, Knöpfe, Stations- und Helfernamen."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Gruppentitel, Rubriken, Chip; Satzschreibung, muted, 600."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Status, Beschreibungen, Fußzeile."
+      }
+    },
+    "shadows": [
+      {
+        "name": "obenauf",
+        "value": "0 1px 2px rgba(40,20,30,.05), 0 4px 14px rgba(40,20,30,.05)",
+        "purpose": "Auswahl und die eine Hauptkarte (hell)."
+      },
+      {
+        "name": "obenauf-dark",
+        "value": "0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25)",
+        "purpose": "Dasselbe im dunklen Thema."
+      },
+      {
+        "name": "halo-now",
+        "value": "0 0 0 3px var(--accent-soft)",
+        "purpose": "Halo um den aktuellen Schritt (Punkt 3px, Ring 4px)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": ".2s ease-out",
+        "purpose": "Zustandswechsel: Gruppenhervorhebung, Toast."
+      },
+      {
+        "name": "settle",
+        "value": ".22s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Hauptkarte setzt sich beim Wechsel der Ansicht (opacity .4 und 4px nach oben)."
+      },
+      {
+        "name": "reduced",
+        "value": "none",
+        "purpose": "Bei prefers-reduced-motion entfallen alle Übergänge und Animationen."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-card",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "860px"
+      }
+    ],
+    "layout": {
+      "sidebar": "260px",
+      "mainMax": "1180px",
+      "nextAside": "300px"
+    }
+  },
+  "components": [
+    {
+      "name": "Hauptknopf",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Die eine Hauptaktion pro Ansicht.",
+      "html": "<button class=\"ds-btn-primary\">Monatsplan starten <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></button>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:9px;background:var(--accent,#8c3b5e);color:var(--on-accent,#fff);font:600 14.5px/1.5 var(--font,Inter,sans-serif);cursor:pointer}.ds-btn-primary:hover{background:var(--accent-hover,#763150)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#8c3b5e);outline-offset:2px}.ds-btn-primary[disabled]{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Ruhiger Knopf",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Nebenaktionen wie Später erinnern oder Erneut prüfen.",
+      "html": "<button class=\"ds-btn-quiet\">Später erinnern</button>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-btn-quiet{padding:9px 14px;border-radius:9px;border:1px solid var(--line-strong,#d6ccd2);background:var(--surface,#fff);color:var(--fg,#1d1a1c);font:500 14px/1.5 var(--font,Inter,sans-serif);cursor:pointer}.ds-btn-quiet:hover{background:var(--idle-bg,#efeaed)}.ds-btn-quiet:focus-visible{outline:2px solid var(--accent,#8c3b5e);outline-offset:2px}"
+    },
+    {
+      "name": "Status-Chip",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "Zustand des nächsten Schritts neben der Display-Überschrift.",
+      "html": "<span class=\"ds-chip\">Jetzt dran</span>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft,#f4e7ee);color:var(--accent,#8c3b5e);font:600 12px/1.5 var(--font,Inter,sans-serif);white-space:nowrap}"
+    },
+    {
+      "name": "Navigationseintrag",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Station in der Seitenleiste mit Nummer, Status und Zustandspunkt.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-item\"><span class=\"ds-n\">3</span>Themen<span class=\"ds-st\">16 Ideen</span><span class=\"ds-dot ds-ok\"></span></button><button class=\"ds-nav-item\" aria-current=\"page\"><span class=\"ds-n\">4</span>Monatsplan<span class=\"ds-st\">Dezember offen</span><span class=\"ds-dot ds-now\"></span></button><button class=\"ds-nav-item\"><span class=\"ds-n\">5</span>Woche ausarbeiten<span class=\"ds-st\">wartet</span><span class=\"ds-dot\"></span></button></nav>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-nav{display:grid;gap:2px;width:240px;padding:8px;background:var(--side,#f5f0f3);font-family:var(--font,Inter,sans-serif)}.ds-nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:var(--fg,#1d1a1c);font:400 14px/1.5 inherit;text-align:left;cursor:pointer}.ds-nav-item:hover{background:var(--idle-bg,#efeaed)}.ds-nav-item[aria-current=page]{background:var(--surface,#fff);box-shadow:var(--shadow);font-weight:600}.ds-nav-item:focus-visible{outline:2px solid var(--accent,#8c3b5e)}.ds-n{width:18px;color:var(--muted,#6a6268);font-size:12.5px;font-variant-numeric:tabular-nums}.ds-st{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted,#6a6268)}.ds-dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong,#d6ccd2);flex:none}.ds-dot.ds-ok{background:var(--ok,#1f7a4d)}.ds-dot.ds-now{background:var(--accent,#8c3b5e);box-shadow:0 0 0 3px var(--accent-soft,#f4e7ee)}"
+    },
+    {
+      "name": "Segmentschalter",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Umschalten zwischen Musteransichten.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button aria-pressed=\"true\">Monatsanfang</button><button aria-pressed=\"false\">Wochenmitte</button><button aria-pressed=\"false\">Konnektor fehlt</button></div>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-seg{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:var(--idle-bg,#efeaed);font-family:var(--font,Inter,sans-serif)}.ds-seg button{padding:5px 10px;border:0;border-radius:6px;background:transparent;color:var(--muted,#6a6268);font:500 12.5px/1.5 inherit;cursor:pointer}.ds-seg button[aria-pressed=true]{background:var(--surface,#fff);color:var(--fg,#1d1a1c);box-shadow:var(--shadow)}.ds-seg button:focus-visible{outline:2px solid var(--accent,#8c3b5e)}"
+    },
+    {
+      "name": "Karte Nächster Schritt",
+      "kind": "card",
+      "refersTo": "card-next",
+      "description": "Der eine große nächste Schritt mit Braucht, Liefert, Dauer und Hauptknopf.",
+      "html": "<section class=\"ds-next\"><div class=\"ds-next-main\"><div class=\"ds-head\"><h2>Monatsplan Dezember erstellen</h2><span class=\"ds-chip2\">Jetzt dran</span></div><p class=\"ds-lead\">Claude verteilt 13 Posts nach euren Säulen auf den Dezember. Du tauschst und verschiebst, bis der Monat passt.</p><dl class=\"ds-facts\"><div><dt>Braucht</dt><dd>Strategie, Themenpool</dd></div><div><dt>Liefert</dt><dd>13 Posts mit Datum</dd></div><div><dt>Dauer</dt><dd>etwa 20 Minuten</dd></div></dl><div><button class=\"ds-go\">Monatsplan starten</button></div></div><div class=\"ds-after\"><h3>Danach im Kreislauf</h3><b>KW 49 ausarbeiten</b><span>3 Posts mit Text und Briefing</span></div></section>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-next{display:grid;grid-template-columns:minmax(0,1fr) 220px;background:var(--surface,#fff);border:1px solid var(--line,#e7e0e4);border-radius:14px;box-shadow:var(--shadow);color:var(--fg,#1d1a1c);font:400 15px/1.5 var(--font,Inter,sans-serif)}.ds-next-main{display:grid;gap:14px;padding:28px 30px}.ds-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ds-next h2{margin:0;font-size:2.1rem;line-height:1.15;font-weight:700;letter-spacing:-.02em}.ds-chip2{padding:3px 9px;border-radius:999px;background:var(--accent-soft,#f4e7ee);color:var(--accent,#8c3b5e);font-size:12px;font-weight:600}.ds-lead{margin:0;color:var(--muted,#6a6268);max-width:60ch}.ds-facts{display:flex;gap:28px;margin:0;font-size:13.5px}.ds-facts dt{color:var(--muted,#6a6268);font-size:12.5px}.ds-facts dd{margin:0;font-weight:600}.ds-go{padding:11px 18px;border:0;border-radius:9px;background:var(--accent,#8c3b5e);color:var(--on-accent,#fff);font:600 14.5px/1.5 inherit;cursor:pointer}.ds-go:hover{background:var(--accent-hover,#763150)}.ds-go:focus-visible{outline:2px solid var(--accent,#8c3b5e);outline-offset:2px}.ds-after{display:grid;gap:4px;align-content:start;padding:28px 24px;border-left:1px solid var(--line,#e7e0e4);border-radius:0 14px 14px 0;background:color-mix(in srgb,var(--side,#f5f0f3) 55%,var(--surface,#fff));font-size:14px}.ds-after h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted,#6a6268)}.ds-after span{font-size:12.5px;color:var(--muted,#6a6268)}"
+    },
+    {
+      "name": "Kreislauf-Station",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Signatur: Station mit Zustandsring auf gemeinsamer Linie.",
+      "html": "<div class=\"ds-loop\"><button class=\"ds-stn ds-ok\"><span class=\"ds-ring\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" aria-hidden=\"true\"><path d=\"M3 7.5 6 10l5-6\"/></svg></span><b>Themen</b><span class=\"ds-s\">16 Ideen</span></button><button class=\"ds-stn ds-now\" aria-pressed=\"true\"><span class=\"ds-ring\">4</span><b>Monatsplan</b><span class=\"ds-s\">Dezember offen</span></button><button class=\"ds-stn\"><span class=\"ds-ring\">5</span><b>Woche</b><span class=\"ds-s\">wartet</span></button><button class=\"ds-stn ds-bad\"><span class=\"ds-ring\">6</span><b>Einplanen</b><span class=\"ds-s\">gesperrt</span></button></div>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-loop{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-family:var(--font,Inter,sans-serif);color:var(--fg,#1d1a1c)}.ds-loop::before{content:'';position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line,#e7e0e4)}.ds-stn{position:relative;display:grid;gap:6px;justify-items:center;padding:12px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.ds-stn:hover{background:var(--surface,#fff);border-color:var(--line,#e7e0e4)}.ds-stn[aria-pressed=true]{background:var(--surface,#fff);border-color:var(--accent,#8c3b5e);box-shadow:var(--shadow)}.ds-stn:focus-visible{outline:2px solid var(--accent,#8c3b5e);outline-offset:2px}.ds-ring{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--surface,#fff);border:2px solid var(--line-strong,#d6ccd2);color:var(--muted,#6a6268);font-variant-numeric:tabular-nums}.ds-ok .ds-ring{background:var(--ok,#1f7a4d);border-color:var(--ok,#1f7a4d);color:var(--surface,#fff)}.ds-now .ds-ring{background:var(--accent,#8c3b5e);border-color:var(--accent,#8c3b5e);color:var(--on-accent,#fff);box-shadow:0 0 0 4px var(--accent-soft,#f4e7ee)}.ds-bad .ds-ring{border-color:var(--bad,#b3261e);color:var(--bad,#b3261e)}.ds-stn b{font-size:14px}.ds-s{font-size:12.5px;color:var(--muted,#6a6268)}"
+    },
+    {
+      "name": "Teamgruppe",
+      "kind": "card",
+      "refersTo": "card-group",
+      "description": "Helfer nach Station gruppiert; Hervorhebung bei gewählter Station.",
+      "html": "<div class=\"ds-grp ds-hi\"><h3>Rückblick</h3><button class=\"ds-helper\"><b>Auswerter</b><span>Gewinner, Schwache, drei Erkenntnisse</span></button><button class=\"ds-helper\" aria-disabled=\"true\"><b>Profil-Check</b><span>kommt später</span></button></div>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-grp{display:grid;gap:4px;width:260px;padding:14px;background:var(--surface,#fff);border:1px solid var(--line,#e7e0e4);border-radius:10px;font-family:var(--font,Inter,sans-serif);color:var(--fg,#1d1a1c);transition:border-color .2s ease-out,box-shadow .2s ease-out}.ds-grp.ds-hi{border-color:var(--accent,#8c3b5e);box-shadow:var(--shadow)}.ds-grp h3{margin:0;padding:2px 6px 6px;font-size:13px;font-weight:600;color:var(--muted,#6a6268)}.ds-helper{display:grid;gap:1px;padding:8px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}.ds-helper:hover{background:var(--idle-bg,#efeaed)}.ds-helper:focus-visible{outline:2px solid var(--accent,#8c3b5e)}.ds-helper b{font-size:14px;font-weight:600}.ds-helper span{font-size:12.5px;color:var(--muted,#6a6268)}.ds-helper[aria-disabled=true]{cursor:default}.ds-helper[aria-disabled=true] b{color:var(--muted,#6a6268);font-weight:500}.ds-helper[aria-disabled=true]:hover{background:transparent}"
+    },
+    {
+      "name": "Konnektor-Banner",
+      "kind": "custom",
+      "refersTo": "banner-bad",
+      "description": "Fehlender Konnektor: sagt, was gesperrt ist und was zu tun ist.",
+      "html": "<div class=\"ds-banner\" role=\"alert\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M9 2 16.5 15h-15z\"/><path d=\"M9 7v3.5M9 12.6v.1\"/></svg><div><b>Metricool ist nicht verbunden</b><p>Einplanen und Rückblick sind gesperrt, alles andere geht.</p></div><button>Erneut prüfen</button></div>",
+      "css": ":root{--bg:#faf9fa;--surface:#fff;--side:#f5f0f3;--fg:#1d1a1c;--muted:#6a6268;--line:#e7e0e4;--line-strong:#d6ccd2;--accent:#8c3b5e;--accent-hover:#763150;--accent-soft:#f4e7ee;--on-accent:#fff;--ok:#1f7a4d;--warn:#885a00;--bad:#b3261e;--bad-bg:#fbe5e3;--idle-bg:#efeaed;--shadow:0 1px 2px rgba(40,20,30,.05),0 4px 14px rgba(40,20,30,.05);--font:Inter,'Segoe UI',system-ui,sans-serif}.ds-banner{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:14px 16px;background:var(--bad-bg,#fbe5e3);border:1px solid color-mix(in srgb,var(--bad,#b3261e) 35%,transparent);border-radius:10px;color:var(--fg,#1d1a1c);font:400 15px/1.5 var(--font,Inter,sans-serif)}.ds-banner svg{color:var(--bad,#b3261e);margin-top:2px}.ds-banner b{display:block}.ds-banner p{margin:0;font-size:14px}.ds-banner button{align-self:center;padding:9px 14px;border-radius:9px;border:1px solid var(--line-strong,#d6ccd2);background:var(--surface,#fff);font:500 14px/1.5 inherit;cursor:pointer}.ds-banner button:hover{background:var(--idle-bg,#efeaed)}.ds-banner button:focus-visible{outline:2px solid var(--accent,#8c3b5e);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Der aufgeräumte Schreibtisch",
+    "overview": "Das Cockpit spielt den Kategorie-Standard von Arbeitswerkzeugen wie Notion oder Metricool ehrlich: helle, leicht getönte Seitenleiste links, fast weiße Arbeitsfläche rechts, eine einzige Schrift, ruhige Linien statt Kacheln. Auf dieser Fläche liegt genau ein Gegenstand obenauf: die Karte „Nächster Schritt“ mit großer Überschrift und einem Hauptknopf. Alles andere (Kreislauf, Team, Konnektoren) steht als Stand daneben und darunter, nicht als Kennzahl.\n\nDie Dichte ist mittel: genug Luft, dass eine Marketing-Mitarbeiterin ohne Erklärung in Sekunden sieht, was jetzt dran ist; genug Information, dass sie den Kreislauf von Marke bis Rückblick als Ganzes erkennt. Das System wirkt weder technisch (keine Zahlenwände, keine Fortschrittsbalken, kein Entwickler-Look) noch verspielt (keine Gamification, kein Konfetti, keine Emojis). Das dunkle Thema ist gleichwertig, nicht nachgereicht.\n\nDie Akzentfarbe gehört dem Mandanten. Im Muster steht ein gedecktes Beere-Violett als Beispiel; beim Einrichten ersetzt die Markenfarbe des Kunden genau diesen Platz, und alle abgeleiteten Töne (Hover, Soft, On-Accent, Dunkelvariante) werden mit ersetzt.",
+    "keyCharacteristics": [
+      "Ein nächster Schritt, groß und oben; alles andere ist Stand.",
+      "Inter als einzige Schrift, Hierarchie über Größe und Gewicht.",
+      "Akzent nur für Hauptaktion, Auswahl und den aktuellen Schritt.",
+      "Zustandsfarben grün, bernstein, rot nur mit Bedeutung.",
+      "Flach mit einem einzigen weichen Schatten für „liegt obenauf“.",
+      "Helles und dunkles Thema gleichwertig über dieselben Tokens."
+    ],
+    "rules": [
+      {
+        "name": "The Mandanten-Slot Rule",
+        "body": "Der Akzent ist ein Platzhalter, keine Hausfarbe. Neue Flächen referenzieren immer `--accent` und seine Ableitungen, nie den Beispielwert direkt.",
+        "section": "colors"
+      },
+      {
+        "name": "The Drei-Orte Rule",
+        "body": "Der Akzent erscheint nur an drei Orten: Hauptaktion, Auswahl, aktueller Schritt. Ein zweiter akzentgefüllter Knopf auf derselben Ansicht ist ein Fehler.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bedeutung-zuerst Rule",
+        "body": "Grün, Bernstein und Rot tragen ausschließlich Zustand. Nie als Dekor, nie als Säulen- oder Kategoriefarbe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Eine-Schrift Rule",
+        "body": "Inter ist die einzige Schrift. Keine zweite Display-Schrift, keine Monospace für Zahlen; tabellarische Ziffern reichen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Satzschreibung Rule",
+        "body": "Rubriken und Labels stehen in normaler Satzschreibung in muted und 600, nie in gesperrten Versalien.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ein-Schatten Rule",
+        "body": "Es gibt genau einen Schatten. Er bedeutet „ausgewählt oder obenauf“, nie Dekor. Teamkarten ruhen flach mit Haarlinie und bekommen ihn nur bei Hervorhebung.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** genau einen Hauptknopf in der Akzentfarbe pro Ansicht setzen, alles andere als Quiet-Knopf.",
+      "**Do** jede neue Farbfläche über die Tokens (`--accent`, `--accent-soft`, `--surface` …) bauen, damit Mandantenfarbe und dunkles Thema ohne Nacharbeit greifen.",
+      "**Do** Zustand über Punkt, Ring und Wort zeigen („freigegeben“, „1 von 3 fertig“, „gesperrt“), nicht über Prozent oder Balken.",
+      "**Do** Noch nicht Gebautes ruhig als „kommt später“ in muted und mit normalem Cursor zeigen.",
+      "**Do** Bewegung kurz und weich halten (0.2s ease-out für Zustände, 0.22s cubic-bezier(.16,1,.3,1) für das Setzen der Hauptkarte) und bei reduzierter Bewegung abschalten."
+    ],
+    "donts": [
+      "**Don't** Kennzahl-Kacheln, Fortschrittsbalken oder Diagramme auf den Startbildschirm setzen.",
+      "**Don't** den Beispielakzent als feste Hausfarbe verwenden oder hart in Komponenten schreiben.",
+      "**Don't** Grün, Bernstein oder Rot dekorativ einsetzen.",
+      "**Don't** eine zweite Schrift, Versal-Rubriken über Überschriften oder Emojis einführen.",
+      "**Don't** Schatten zur Dekoration nutzen; er bedeutet ausschließlich obenauf oder ausgewählt."
+    ]
+  }
+}

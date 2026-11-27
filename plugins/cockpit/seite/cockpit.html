@@ -1,0 +1,404 @@
+<title>Instagram-Cockpit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Seitenleiste mit Kreislauf links, Arbeitsfläche rechts mit einem großen nächsten Schritt, darunter Kreislauf und Team */
+:root {
+  --bg: #faf9fa; --surface: #ffffff; --side: #f5f0f3; --fg: #1d1a1c; --muted: #6a6268; --line: #e7e0e4; --line-strong: #d6ccd2;
+  --accent: #8c3b5e; --accent-hover: #763150; --accent-soft: #f4e7ee; --on-accent: #ffffff;
+  --ok: #1f7a4d; --ok-bg: #e3f2e9; --warn: #885a00; --warn-bg: #fbf0d8; --bad: #b3261e; --bad-bg: #fbe5e3; --idle-bg: #efeaed;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r: 10px; --shadow: 0 1px 2px rgba(40, 20, 30, .05), 0 4px 14px rgba(40, 20, 30, .05);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151214; --surface: #1e1a1d; --side: #1a1619; --fg: #f0eaed; --muted: #aa9fa6; --line: #322b30; --line-strong: #453b42;
+  --accent: #d98fb1; --accent-hover: #e6a8c4; --accent-soft: #3a2430; --on-accent: #1d1a1c;
+  --ok: #73d3a1; --ok-bg: #163126; --warn: #f0c56e; --warn-bg: #382c15; --bad: #ff8f86; --bad-bg: #3b1d1b; --idle-bg: #2a2428;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #151214; --surface: #1e1a1d; --side: #1a1619; --fg: #f0eaed; --muted: #aa9fa6; --line: #322b30; --line-strong: #453b42;
+  --accent: #d98fb1; --accent-hover: #e6a8c4; --accent-soft: #3a2430; --on-accent: #1d1a1c;
+  --ok: #73d3a1; --ok-bg: #163126; --warn: #f0c56e; --warn-bg: #382c15; --bad: #ff8f86; --bad-bg: #3b1d1b; --idle-bg: #2a2428;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25); color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+html, .side { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+body { accent-color: var(--accent); caret-color: var(--accent); }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-soft); color: var(--fg); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+svg { flex: none; }
+
+.app { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100%; }
+
+/* Seitenleiste */
+.side { background: var(--side); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 20px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.who { display: flex; gap: 10px; align-items: center; padding: 0 6px; }
+.mono { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.who b { display: block; font-size: 14.5px; }
+.who span { font-size: 12.5px; color: var(--muted); }
+.nav { display: grid; gap: 2px; }
+.nav-label { font-size: 12px; font-weight: 600; color: var(--muted); padding: 12px 10px 4px; }
+.nav button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 7px; font-size: 14px; cursor: pointer; }
+.nav button:hover { background: var(--idle-bg); }
+.nav button[aria-current="page"] { background: var(--surface); box-shadow: var(--shadow); font-weight: 600; }
+.nav button:focus-visible { outline: 2px solid var(--accent); }
+.nav .n { width: 18px; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.nav .st { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); flex: none; }
+.dot.ok { background: var(--ok); } .dot.now { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
+.conn { margin-top: auto; display: grid; gap: 6px; padding: 12px 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.conn div { display: flex; align-items: center; gap: 8px; }
+.conn .st { margin-left: auto; color: var(--muted); font-size: 12px; }
+.credit { font-size: 12px; color: var(--muted); padding: 0 10px; }
+.conn-mini { display: none; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.conn-mini span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Arbeitsfläche */
+.main { padding-block: 28px 40px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; align-content: start; max-width: 1180px; width: 100%; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+.top h1 { font-size: 1.25rem; font-weight: 600; }
+.top p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.seg { display: inline-flex; background: var(--idle-bg); border-radius: 8px; padding: 3px; gap: 2px; }
+.seg button { all: unset; cursor: pointer; padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: var(--shadow); }
+.seg button:focus-visible { outline: 2px solid var(--accent); }
+
+.banner { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; background: var(--bad-bg); color: var(--fg); border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent); border-radius: var(--r); padding: 14px 16px; }
+.banner svg { color: var(--bad); margin-top: 2px; }
+.banner b { display: block; }
+.banner p { font-size: 14px; color: var(--fg); }
+.banner .btn-quiet { align-self: center; }
+
+/* Nächster Schritt */
+.next { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.next-main { padding: 28px 30px; display: grid; gap: 14px; align-content: start; }
+.next-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.next h2 { font-size: 2.1rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.next p.lead { color: var(--muted); max-width: 60ch; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 4px 28px; justify-content: start; font-size: 13.5px; padding-top: 6px; }
+.facts dt { color: var(--muted); font-size: 12.5px; }
+.facts dd { margin: 0; font-weight: 600; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+.btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 9px; font-weight: 600; font-size: 14.5px; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-quiet { all: unset; box-sizing: border-box; cursor: pointer; padding: 9px 14px; border-radius: 9px; font-weight: 500; font-size: 14px; border: 1px solid var(--line-strong); background: var(--surface); }
+.btn-quiet:hover { background: var(--idle-bg); }
+.btn:focus-visible, .btn-quiet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.after { border-left: 1px solid var(--line); padding: 28px 24px; display: grid; gap: 12px; align-content: start; background: color-mix(in srgb, var(--side) 55%, var(--surface)); border-radius: 0 14px 14px 0; }
+.after h3 { font-size: 13px; font-weight: 600; color: var(--muted); }
+.after ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.after li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; font-size: 14px; }
+.after li .d { grid-column: 2; font-size: 12.5px; color: var(--muted); }
+.after li b { font-weight: 600; }
+.after .n { font-style: normal; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Kreislauf */
+.sec { display: grid; gap: 14px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.sec-head h2 { font-size: 1.15rem; font-weight: 700; }
+.sec-head p { color: var(--muted); font-size: 13.5px; }
+.loop { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; padding-bottom: 44px; }
+.loop::before { content: ""; position: absolute; left: 7%; right: 7%; top: 27px; height: 2px; background: var(--line); z-index: 0; }
+.stn { all: unset; box-sizing: border-box; position: relative; z-index: 1; cursor: pointer; display: grid; gap: 6px; justify-items: center; text-align: center; padding: 12px; border-radius: var(--r); border: 1px solid transparent; }
+.stn:hover { background: var(--surface); border-color: var(--line); }
+.stn[aria-pressed="true"] { background: var(--surface); border-color: var(--accent); box-shadow: var(--shadow); }
+.stn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stn .ring { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--surface); border: 2px solid var(--line-strong); color: var(--muted); font-variant-numeric: tabular-nums; }
+.stn.ok .ring { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.stn.now .ring { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.stn.warn .ring { border-color: var(--warn); color: var(--warn); }
+.stn.bad .ring { border-color: var(--bad); color: var(--bad); }
+.stn b { font-size: 14px; }
+.stn .s { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.back { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; pointer-events: none; }
+.back svg { width: 100%; height: 40px; overflow: visible; }
+.back text { fill: var(--muted); font-size: 12px; font-family: var(--font); }
+
+/* Team */
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.grp { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 4px; align-content: start; transition: border-color .2s ease-out, box-shadow .2s ease-out; }
+.grp.hi { border-color: var(--accent); box-shadow: var(--shadow); }
+.grp h3 { font-size: 13px; font-weight: 600; color: var(--muted); padding: 2px 6px 6px; }
+.helper { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 1px; padding: 8px 8px; border-radius: 7px; }
+.helper:hover { background: var(--idle-bg); }
+.helper:focus-visible { outline: 2px solid var(--accent); }
+.helper b { font-size: 14px; font-weight: 600; }
+.helper span { font-size: 12.5px; color: var(--muted); }
+.helper[aria-disabled="true"] { cursor: default; }
+.helper[aria-disabled="true"] b { color: var(--muted); font-weight: 500; }
+.helper[aria-disabled="true"]:hover { background: transparent; }
+
+.foot { color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); opacity: 0; transition: opacity .2s ease-out, transform .2s ease-out;
+  background: var(--fg); color: var(--bg); padding: 11px 16px; border-radius: 9px; font-size: 14px; max-width: min(520px, calc(100vw - 32px)); box-shadow: var(--shadow); pointer-events: none; z-index: 20; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@keyframes settle { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.next-main.settle { animation: settle .22s cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+@media (max-width: 1100px) {
+  .next { grid-template-columns: 1fr; }
+  .after { border-left: 0; border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .nav, .conn { display: none; }
+  .main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; }
+  .next-main, .after { padding: 20px; }
+  .next h2 { font-size: 1.4rem; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .loop { grid-template-columns: 1fr; gap: 4px; padding-bottom: 0; }
+  .loop::before { left: 27px; right: auto; top: 20px; bottom: 20px; width: 2px; height: auto; }
+  .stn { grid-template-columns: 32px 1fr; align-items: center; column-gap: 12px; }
+  .stn .ring { grid-row: span 2; }
+  .back { display: none; }
+  .team { grid-template-columns: 1fr; }
+  .demo, .seg { width: 100%; }
+  .seg button { flex: 1; text-align: center; }
+  .banner { grid-template-columns: 18px minmax(0, 1fr); }
+  .banner .btn-quiet { grid-column: 2; justify-self: start; margin-top: 8px; }
+  .credit { display: none; }
+  .conn-mini { display: flex; }
+  .stn { justify-items: start; text-align: left; }
+}
+</style>
+
+<div class="app">
+  <aside class="side" aria-label="Navigation">
+    <div class="who"><div class="mono" aria-hidden="true">H</div><div><b>Instagram-Cockpit</b><span>Hautsache Kosmetik · Beispiel</span></div></div>
+    <nav class="nav" id="nav">
+      <button type="button" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5h-11z"/></svg>Start</button>
+      <div class="nav-label">Kreislauf</div>
+      <div id="nav-stations"></div>
+      <div class="nav-label">Konto</div>
+      <button type="button" data-soon="Profil und Einstellungen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 13.5c.9-2.6 2.9-3.8 5.2-3.8s4.3 1.2 5.2 3.8"/></svg>Profil und Einstellungen</button>
+    </nav>
+    <div class="conn" id="conn" aria-label="Konnektoren"></div>
+    <div class="credit">Workflow von Sven Haferkamp · 0.2.0</div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div><h1 id="greet">Guten Morgen, Lea</h1><p id="date"></p><div class="conn-mini" id="conn-mini" aria-label="Konnektoren"></div></div>
+      <div class="demo"><span id="demo-label">Musteransicht</span>
+        <div class="seg" role="group" aria-labelledby="demo-label" id="demo">
+          <button type="button" data-state="monat" aria-pressed="true">Monatsanfang</button>
+          <button type="button" data-state="woche" aria-pressed="false">Wochenmitte</button>
+          <button type="button" data-state="fehlt" aria-pressed="false">Konnektor fehlt</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner" id="banner" role="alert" hidden>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 2 16.5 15h-15z"/><path d="M9 7v3.5M9 12.6v.1"/></svg>
+      <div><b>Metricool ist nicht verbunden</b><p>Einplanen und Rückblick sind gesperrt, alles andere geht. Verbinde Metricool in claude.ai unter Einstellungen, Konnektoren.</p></div>
+      <button type="button" class="btn-quiet" id="recheck">Erneut prüfen</button>
+    </div>
+
+    <section class="next" aria-labelledby="next-title">
+      <div class="next-main">
+        <div class="next-head"><h2 id="next-title"></h2><span class="chip" id="next-chip"></span></div>
+        <p class="lead" id="next-lead"></p>
+        <dl class="facts">
+          <div><dt>Braucht</dt><dd id="next-needs"></dd></div>
+          <div><dt>Liefert</dt><dd id="next-gives"></dd></div>
+          <div><dt>Dauer</dt><dd id="next-time"></dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="next-go"></button>
+          <button type="button" class="btn-quiet" id="next-later">Später erinnern</button>
+        </div>
+      </div>
+      <div class="after">
+        <h3>Danach im Kreislauf</h3>
+        <ol id="after"></ol>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="loop-title">
+      <div class="sec-head"><h2 id="loop-title">Kreislauf</h2><p>Wähle eine Station, um ihre Helfer im Team zu sehen.</p></div>
+      <div class="loop" id="loop">
+        <div class="back" aria-hidden="true"><svg viewBox="0 0 700 40" preserveAspectRatio="none"><path d="M650 2 V24 Q650 34 640 34 H260 Q250 34 250 24 V8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><path d="M245 13 250 6 255 13" fill="none" stroke="var(--muted)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:-6px" id="loop-note">Der Rückblick bringt neue Ideen zurück in die Themen.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="team-title">
+      <div class="sec-head"><h2 id="team-title">Dein Team</h2><p>Jeder Helfer übernimmt eine Aufgabe in deinem Kreislauf.</p></div>
+      <div class="team" id="team"></div>
+    </section>
+
+    <div class="foot"><span>Workflow von Sven Haferkamp</span><span>Version 0.2.0</span><span>Alle Daten auf dieser Seite sind Beispiele.</span></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const STATIONS = [
+  { id: "marke", name: "Marke", gives: "Kernkunde, Kaufmerkmale, Stimme" },
+  { id: "strategie", name: "Strategie", gives: "Säulen, Ziel, Rhythmus" },
+  { id: "themen", name: "Themen", gives: "Themenpool" },
+  { id: "monat", name: "Monatsplan", gives: "Alle Posts des Monats" },
+  { id: "woche", name: "Woche ausarbeiten", gives: "Fertige Texte und Briefings" },
+  { id: "einplanen", name: "Einplanen", gives: "Termine in Metricool" },
+  { id: "rueckblick", name: "Rückblick", gives: "Erkenntnisse, neue Ideen" }
+];
+const TEAM = [
+  { title: "Themen", station: "themen", helpers: [
+    ["Ideen-Interviewer", "Du erzählst, Claude fragt nach"],
+    ["Content-Verwerter", "Newsletter, Vortrag, Website nutzen"],
+    ["Nischen-Beobachter", "Was bei anderen ungewöhnlich gut läuft"] ] },
+  { title: "Woche ausarbeiten", station: "woche", helpers: [
+    ["Hook-Schmied", "Drei Einstiege zur Wahl"],
+    ["Caption-Texter", "Text und Hashtags"],
+    ["Karussell-Bauer", "Folienplan und Briefing"],
+    ["Reel-Regie", "Skript und Drehplan"],
+    ["Story-Planer", "Abfolge mit Stickern"],
+    ["Bild-Briefing", "Bildidee für Canva"],
+    ["Klartext-Prüfer", "Prüft vor „fertig“"] ] },
+  { title: "Rückblick", station: "rueckblick", helpers: [
+    ["Auswerter", "Gewinner, Schwache, drei Erkenntnisse"] ] },
+  { title: "Kommt später", station: null, helpers: [
+    ["Profil-Check", "Bio, Highlights, Raster", true],
+    ["Design-Leitfaden", "Farben, Schriften, Vorlagen", true] ] }
+];
+const STATES = {
+  monat: {
+    date: "Dienstag, 1. Dezember · KW 49",
+    status: { marke: ["ok", "freigegeben"], strategie: ["ok", "steht"], themen: ["ok", "16 Ideen"], monat: ["now", "Dezember offen"], woche: ["idle", "wartet"], einplanen: ["idle", "wartet"], rueckblick: ["ok", "November erledigt"] },
+    next: { title: "Monatsplan Dezember erstellen", chip: "Jetzt dran", lead: "Claude verteilt 13 Posts nach euren Säulen auf den Dezember. Zwei Ideen kommen frisch aus dem Rückblick November. Du tauschst und verschiebst, bis der Monat passt.",
+      needs: "Strategie, Themenpool", gives: "13 Posts mit Datum und Format", time: "etwa 20 Minuten", go: "Monatsplan starten", station: "monat" },
+    after: [["KW 49 ausarbeiten", "3 Posts mit Text und Briefing"], ["Einplanen", "In Metricool, Medien aus Drive"], ["Rückblick Dezember", "am 31. Dezember fällig"]],
+    conn: true
+  },
+  woche: {
+    date: "Mittwoch, 9. Dezember · KW 50",
+    status: { marke: ["ok", "freigegeben"], strategie: ["ok", "steht"], themen: ["ok", "11 Ideen"], monat: ["ok", "Dezember steht"], woche: ["now", "1 von 3 fertig"], einplanen: ["warn", "1 bereit"], rueckblick: ["idle", "am 31.12."] },
+    next: { title: "KW 50 ausarbeiten", chip: "2 Posts offen", lead: "Das Karussell am Donnerstag und das Reel am Sonntag brauchen noch Text und Briefing. Der Post vom Dienstag ist fertig und wartet aufs Einplanen.",
+      needs: "Monatsplan Dezember", gives: "2 fertige Posts", time: "etwa 30 Minuten", go: "Woche ausarbeiten", station: "woche" },
+    after: [["Einplanen", "3 Posts der KW 50"], ["KW 51 ausarbeiten", "ab Montag, 14. Dezember"], ["Rückblick Dezember", "am 31. Dezember fällig"]],
+    conn: true
+  }
+};
+STATES.fehlt = JSON.parse(JSON.stringify(STATES.woche));
+STATES.fehlt.conn = false;
+STATES.fehlt.status.einplanen = ["bad", "gesperrt"];
+STATES.fehlt.status.rueckblick = ["bad", "gesperrt"];
+STATES.fehlt.after[0] = ["Einplanen", "gesperrt, Metricool fehlt"];
+
+const CONNECTORS = ["Metricool", "Google Drive", "Google Sheets", "Apify"];
+let current = "monat", selected = null;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+function render() {
+  const s = STATES[current];
+  $("date").textContent = s.date + " · Beispieldaten";
+  $("banner").hidden = s.conn;
+
+  // Seitenleiste
+  const nav = $("nav-stations"); nav.replaceChildren();
+  STATIONS.forEach((st, i) => {
+    const [cls, txt] = s.status[st.id];
+    const b = el("button"); b.type = "button";
+    b.append(el("span", "n", String(i + 1)), el("span", null, st.name), el("span", "st", txt), el("span", "dot " + (cls === "idle" ? "" : cls)));
+    b.querySelector(".st").after(b.querySelector(".dot"));
+    b.addEventListener("click", () => select(st.id));
+    nav.append(b);
+  });
+  const conn = $("conn"); conn.replaceChildren(el("b", null, "Konnektoren"));
+  conn.firstChild.style.fontSize = "12px"; conn.firstChild.style.color = "var(--muted)"; conn.firstChild.style.fontWeight = "600";
+  CONNECTORS.forEach(c => {
+    const ok = s.conn || c !== "Metricool";
+    const d = el("div"); d.append(el("span", "dot " + (ok ? "ok" : "bad")), el("span", null, c), el("span", "st", ok ? "verbunden" : "fehlt"));
+    conn.append(d);
+  });
+  const mini = $("conn-mini"); mini.replaceChildren();
+  CONNECTORS.forEach(c => { const ok = s.conn || c !== "Metricool"; const sp = el("span"); sp.append(el("span", "dot " + (ok ? "ok" : "bad")), document.createTextNode(c + (ok ? "" : " fehlt"))); mini.append(sp); });
+
+  // Nächster Schritt
+  const n = s.next;
+  $("next-title").textContent = n.title; $("next-chip").textContent = n.chip; $("next-lead").textContent = n.lead;
+  $("next-needs").textContent = n.needs; $("next-gives").textContent = n.gives; $("next-time").textContent = n.time;
+  const go = $("next-go"); go.replaceChildren(document.createTextNode(n.go));
+  go.insertAdjacentHTML("beforeend", '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>');
+  const after = $("after"); after.replaceChildren();
+  s.after.forEach(([t, d], i) => { const li = el("li"); li.append(el("i", "n", String(i + 1)), el("b", null, t), el("span", "d", d)); after.append(li); });
+
+  // Kreislauf
+  const loop = $("loop"); [...loop.querySelectorAll(".stn")].forEach(x => x.remove());
+  STATIONS.forEach((st, i) => {
+    const [cls, txt] = s.status[st.id];
+    const b = el("button", "stn " + cls); b.type = "button"; b.dataset.id = st.id;
+    b.setAttribute("aria-pressed", String(selected === st.id));
+    b.setAttribute("aria-label", `${i + 1} ${st.name}, ${txt}. Liefert: ${st.gives}`);
+    const ring = el("span", "ring");
+    ring.innerHTML = cls === "ok" ? '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7.5 6 10l5-6"/></svg>' : "";
+    if (cls !== "ok") ring.textContent = String(i + 1);
+    b.append(ring, el("b", null, st.name), el("span", "s", txt));
+    b.addEventListener("click", () => select(st.id));
+    loop.append(b);
+  });
+
+  // Team
+  const team = $("team"); team.replaceChildren();
+  TEAM.forEach(g => {
+    const box = el("div", "grp" + (selected && g.station === selected ? " hi" : ""));
+    box.append(el("h3", null, g.title));
+    g.helpers.forEach(([name, desc, off]) => {
+      const h = el("button", "helper"); h.type = "button";
+      const blocked = !s.conn && g.station === "rueckblick";
+      if (off || blocked) h.setAttribute("aria-disabled", "true");
+      h.append(el("b", null, name), el("span", null, off ? "kommt später" : blocked ? "gesperrt, Metricool fehlt" : desc));
+      h.addEventListener("click", () => {
+        if (off) return toast(name + " kommt in einer späteren Version.");
+        if (blocked) return toast("Der Auswerter braucht Metricool. Verbinde ihn in claude.ai, dann geht es hier weiter.");
+        toast(name + " öffnet sich hier, sobald das Muster die Station " + g.title + " enthält.");
+      });
+      box.append(h);
+    });
+    team.append(box);
+  });
+}
+
+function select(id) {
+  selected = selected === id ? null : id;
+  render();
+  const st = STATIONS.find(x => x.id === id);
+  if (selected) toast(st.name + ": liefert " + st.gives + ".");
+}
+
+$("demo").addEventListener("click", e => {
+  const b = e.target.closest("button[data-state]"); if (!b) return;
+  current = b.dataset.state;
+  const nm = document.querySelector(".next-main"); nm.classList.remove("settle"); void nm.offsetWidth; nm.classList.add("settle");
+  $("demo").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+});
+$("next-go").addEventListener("click", () => toast("Hier startet später die Station " + STATIONS.find(x => x.id === STATES[current].next.station).name + ". Im Muster ist sie noch nicht gebaut."));
+$("next-later").addEventListener("click", () => toast("Gut, der Schritt bleibt oben stehen, bis er erledigt ist."));
+$("recheck").addEventListener("click", () => toast("Metricool ist weiterhin nicht verbunden. In der Musteransicht schaltest du oben auf Wochenmitte zurück."));
+document.querySelectorAll("[data-soon]").forEach(b => b.addEventListener("click", () => toast(b.dataset.soon + " kommt im nächsten Muster-Schritt.")));
+render();
+</script>
